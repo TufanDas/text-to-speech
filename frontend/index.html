@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speech Studio</title>
+    <meta name="description" content="Turn text into speech and keep a history of everything you generate." />
+    <script>
+      // Applies the saved theme before React mounts, so a dark-mode user never sees a
+      // white flash on load. Key and values must stay in sync with ThemeContext.jsx.
+      (function () {
+        try {
+          var choice = localStorage.getItem('tts-theme') || 'system';
+          var dark =
+            choice === 'dark' ||
+            (choice === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (err) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
